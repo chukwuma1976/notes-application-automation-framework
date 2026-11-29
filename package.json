@@ -3,13 +3,23 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test:ui": "npx playwright test ui",
+    "test:api": "npx playwright test api",
+    "test:integration": "npx playwright test integration",
+    "perf:smoke": "k6 run -e PROFILE=smoke performance/notes-api.perf.ts",
+    "perf:load": "k6 run -e PROFILE=load --out web-dashboard=export=performance/results/load-report.html performance/notes-api.perf.ts",
+    "perf:stress": "k6 run -e PROFILE=stress --out web-dashboard=export=performance/results/stress-report.html performance/notes-api.perf.ts",
+    "perf:prepare": "node -e \"require('fs').mkdirSync('performance/results',{recursive:true})\"",
+    "perf:all": "npm run perf:prepare && npm run perf:smoke && npm run perf:load && npm run perf:stress"
+  },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@playwright/test": "^1.64.1",
+    "@types/k6": "^2.3.1",
     "@types/node": "^26.6.5"
   },
   "dependencies": {
