@@ -1,5 +1,4 @@
 import { test } from "@playwright/test";
-import { LoginPage } from "../../pages/LoginPage";
 import { blockPopups } from "../../utils/blockPopups";
 import { generateUserRegistrationData } from "../../data/user-credentials";
 import { createNote, deleteNote, deleteUser, loginAndRetrieveToken, registerUser } from "../../utils/apiHelpers";
@@ -7,7 +6,6 @@ import { NotesPage } from "../../pages/NotesPage";
 
 test.describe("Profile page tests", () => {
 
-    let loginPage: LoginPage;
     let notesPage: NotesPage;
     let token: string;
     let newNotes: Record<string, any>[] = [];
@@ -35,7 +33,6 @@ test.describe("Profile page tests", () => {
         const page = await context.newPage();
 
         await blockPopups(page);
-        loginPage = new LoginPage(page);
         notesPage = new NotesPage(page);
     })
 

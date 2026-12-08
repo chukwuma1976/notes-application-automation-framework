@@ -15,6 +15,7 @@ export class NotesPage {
     private logoutButton: Locator;
     private buyUsACoffeeLink: Locator;
     private noNotesMessage: Locator;
+    private spinner: Locator;
 
     constructor(private page: Page) {
         this.page = page;
@@ -32,6 +33,8 @@ export class NotesPage {
         this.logoutButton = page.getByTestId('logout');
         this.buyUsACoffeeLink = page.getByRole("link", { name: "Buy us a coffee" });
         this.noNotesMessage = page.getByTestId('no-notes-message');
+
+        this.spinner = page.getByTestId('loader');
     }
 
     async navigateToNotesPage() {
@@ -108,6 +111,14 @@ export class NotesPage {
 
     async confirmNoNotesMessage() {
         await expect(this.noNotesMessage).toBeVisible();
+    }
+
+    async confirmSpinnerIsVisible() {
+        await expect(this.spinner).toBeVisible();
+    }
+
+    async confirmSpinnerIsNotVisible() {
+        await expect(this.spinner).not.toBeVisible();
     }
 
 }
