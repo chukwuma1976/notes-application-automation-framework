@@ -15,8 +15,7 @@ test.describe("Forgot Password Test", () => {
             healthCheck = await request.get('https://api.testmail.app/api/json', {
                 params: {
                     apikey: TESTEMAIL_API_KEY,
-                    namespace: TESTEMAIL_NAMESPACE,
-                    livequery: 'true',
+                    namespace: TESTEMAIL_NAMESPACE
                 }
             });
         } catch (error) {

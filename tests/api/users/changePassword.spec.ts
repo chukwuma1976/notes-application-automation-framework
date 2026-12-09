@@ -1,5 +1,5 @@
 import test, { expect } from "@playwright/test";
-import { generateUserRegistrationData, invalidCredentialCombinations, missingCredentialCombinations, passwordLengthCombinations, userCredentials } from "../../../data/user-credentials";
+import { generateUserRegistrationData } from "../../../data/user-credentials";
 import { API_BASE_URL } from "../../../config/configurations";
 import { deleteUser, loginAndRetrieveToken, registerUser } from "../../../utils/apiHelpers";
 
@@ -36,6 +36,7 @@ test.describe("Change Password Test", () => {
      */
 
     //Edge of valid inputs: Passwords must be between 6 and 30 letters
+
     test("Test 6 letter password", async ({ request }) => {
         const updatedPassword = "newPas"
         expect(updatedPassword.length).toBe(6);
@@ -68,6 +69,7 @@ test.describe("Change Password Test", () => {
     });
 
     //Edge of invalid inputs: Passwords must be between 6 and 30 letters
+
     test("Test 5 letter password", async ({ request }) => {
         const updatedPassword = "five5"
         expect(updatedPassword.length).toBe(5);
