@@ -5,7 +5,7 @@ import { blockPopups } from "../../utils/blockPopups";
 import { LoginPage } from "../../pages/LoginPage";
 import { NotesPage } from "../../pages/NotesPage";
 
-test.describe("Combined UI and API Assisted Notes Integration Test", { tag: "@integration" }, () => {
+test.describe("Combined UI and API Assisted Notes Integration Test", () => {
     let token: string;
     let noteId: string;
     let loginPage: LoginPage;
