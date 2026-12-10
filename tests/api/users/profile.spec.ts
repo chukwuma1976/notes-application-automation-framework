@@ -6,7 +6,7 @@ import Ajv from 'ajv';
 import addFormats from 'ajv-formats';
 import { userProfileSchema } from "../../../resources/schemas/usersSchemas";
 
-test.describe("User Profile API Tests", () => {
+test.describe("User Profile API Tests", { tag: "@regression" }, () => {
 
     const baseUrl = API_BASE_URL;
     const { name, email, password } = generateUserRegistrationData();
@@ -139,7 +139,7 @@ test.describe("User Profile API Tests", () => {
 
 })
 
-test.describe("User Profile API Delete Tests - Unauthorized Access", () => {
+test.describe("User Profile API Delete Tests - Unauthorized Access", { tag: "@regression" }, () => {
 
     const baseUrl = API_BASE_URL;
     const { name, email, password } = generateUserRegistrationData();
@@ -180,7 +180,7 @@ test.describe("User Profile API Delete Tests - Unauthorized Access", () => {
 })
 
 
-test.describe("User Profile API Delete Tests", () => {
+test.describe("User Profile API Delete Tests", { tag: "@regression" }, () => {
 
     const baseUrl = API_BASE_URL;
     const { name, email, password } = generateUserRegistrationData();

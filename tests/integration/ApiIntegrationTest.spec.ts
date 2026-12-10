@@ -3,7 +3,7 @@ import { generateUserRegistrationData } from "../../data/user-credentials";
 import { registerUser, loginAndRetrieveToken, createNote, updateNote, retrieveNoteById, deleteNote, deleteUser } from "../../utils/apiHelpers"
 import { API_BASE_URL } from "../../config/configurations";
 
-test.describe("API Assisted Notes Integration Test", () => {
+test.describe("API Assisted Notes Integration Test", { tag: "@integration" }, () => {
     let token: string;
     let noteId: string;
 

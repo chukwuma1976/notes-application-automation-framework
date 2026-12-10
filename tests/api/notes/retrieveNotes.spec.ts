@@ -24,7 +24,7 @@ test.describe("Retrieve Notes API Tests", () => {
 
     });
 
-    test("should retrieve all notes", async ({ request }) => {
+    test("should retrieve all notes", { tag: "@smoke" }, async ({ request }) => {
         const response = await request.get(`${API_BASE_URL}/notes`, {
             headers
         });
@@ -38,7 +38,7 @@ test.describe("Retrieve Notes API Tests", () => {
         expect(isValid).toBe(true);
     });
 
-    test("Retrieving all notes without a token will fail", async ({ request }) => {
+    test("Retrieving all notes without a token will fail", { tag: "@regression" }, async ({ request }) => {
         const response = await request.get(`${API_BASE_URL}/notes`);
         expect(response.status()).toBe(401)
         const result = await response.json();
@@ -47,7 +47,7 @@ test.describe("Retrieve Notes API Tests", () => {
     });
 
 
-    test("should retrieve a note by id", async ({ request }) => {
+    test("should retrieve a note by id", { tag: "@smoke" }, async ({ request }) => {
 
         // Create a note
         const newNote = await createNote(request, token, "Personal");
@@ -71,7 +71,7 @@ test.describe("Retrieve Notes API Tests", () => {
 
     });
 
-    test("retrieving a note with an invalid id will fail", async ({ request }) => {
+    test("retrieving a note with an invalid id will fail", { tag: "@regression" }, async ({ request }) => {
         const response = await request.get(`${API_BASE_URL}/notes/invalid-id`, {
             headers
         });
@@ -80,7 +80,7 @@ test.describe("Retrieve Notes API Tests", () => {
         expect(result.message).toBe("Note ID must be a valid ID");
     });
 
-    test("retrieving a note with a non-existent id will fail", async ({ request }) => {
+    test("retrieving a note with a non-existent id will fail", { tag: "@regression" }, async ({ request }) => {
 
         // Create a note
         const newNote = await createNote(request, token, "Personal");
@@ -99,7 +99,7 @@ test.describe("Retrieve Notes API Tests", () => {
 
     });
 
-    test("retrieving a note by id without a token will fail", async ({ request }) => {
+    test("retrieving a note by id without a token will fail", { tag: "@regression" }, async ({ request }) => {
 
         // Create a note
         const newNote = await createNote(request, token, "Personal");

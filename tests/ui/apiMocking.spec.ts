@@ -4,7 +4,7 @@ import { generateUserRegistrationData } from "../../data/user-credentials";
 import { NotesPage } from "../../pages/NotesPage";
 import { blockPopups } from "../../utils/blockPopups";
 
-test.describe("Route interception demonstration", () => {
+test.describe("Route interception demonstration", { tag: "@regression" }, () => {
 
     let notesPage: NotesPage;
     let token: string;

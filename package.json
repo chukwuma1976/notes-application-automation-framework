@@ -7,6 +7,8 @@
     "test:ui": "npx playwright test ui",
     "test:api": "npx playwright test api",
     "test:integration": "npx playwright test integration",
+    "test:smoke": "npx playwright test --grep @smoke",
+    "test:regression": "npx playwright test --grep @regression",
     "perf:smoke": "k6 run -e PROFILE=smoke performance/notes-api.perf.ts",
     "perf:load": "k6 run -e PROFILE=load --out web-dashboard=export=performance/results/load-report.html performance/notes-api.perf.ts",
     "perf:stress": "k6 run -e PROFILE=stress --out web-dashboard=export=performance/results/stress-report.html performance/notes-api.perf.ts",

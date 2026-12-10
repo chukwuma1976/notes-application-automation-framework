@@ -4,7 +4,7 @@ import { loginAndRetrieveToken } from "../../../utils/apiHelpers";
 import { generateNotesData } from "../../../data/notes-data";
 import { API_BASE_URL } from "../../../config/configurations";
 
-test.describe("Delete Notes Endpoints", () => {
+test.describe("Delete Notes Endpoints", { tag: "@regression" }, () => {
 
     let token: string;
     const { email, password } = userCredentials;

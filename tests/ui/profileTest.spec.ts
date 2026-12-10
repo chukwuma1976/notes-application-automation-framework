@@ -5,7 +5,7 @@ import { blockPopups } from "../../utils/blockPopups";
 import { generateUserRegistrationData } from "../../data/user-credentials";
 import { deleteUser, loginAndRetrieveToken, registerUser, retrieveUserProfile, updateUserProfile } from "../../utils/apiHelpers";
 
-test.describe("Profile page tests with API assisted login", () => {
+test.describe("Profile page tests with API assisted login", { tag: "@regression" }, () => {
 
     let loginPage: LoginPage;
     let profilePage: ProfilePage;

@@ -3,7 +3,7 @@ import { userCredentials } from "../../data/user-credentials";
 import { LoginPage } from "../../pages/LoginPage";
 import { blockPopups } from "../../utils/blockPopups";
 
-test.describe("Login test", () => {
+test.describe("Login test", { tag: "@smoke" }, () => {
 
     test("Login with valid credentials", async ({ page }) => {
         await blockPopups(page);
