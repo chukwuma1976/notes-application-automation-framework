@@ -28,7 +28,7 @@ test.describe("End to end testing", () => {
 
     })
 
-    test("Create a new note", async ({ page }) => {
+    test("Create a new note", { tag: "@smoke" }, async ({ page }) => {
 
         // Create multiple notes for each category
         const notesDataArray = [];
@@ -57,7 +57,7 @@ test.describe("End to end testing", () => {
         await notesPage.logout();
     })
 
-    test("Edit a note and mark as complete", async ({ page }) => {
+    test("Edit a note and mark as complete", { tag: "@regression" }, async ({ page }) => {
 
         // Create a note to edit
         const noteData = generateNotesData("Personal");

@@ -3,7 +3,7 @@ import { improperFormatCredentials, invalidCredentialCombinations, missingCreden
 import { LoginPage } from "../../pages/LoginPage";
 import { blockPopups } from "../../utils/blockPopups";
 
-test.describe("Negative login test scenarios", () => {
+test.describe("Negative login test scenarios", { tag: "@regression" }, () => {
 
     let loginPage: LoginPage;
 

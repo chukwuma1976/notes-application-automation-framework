@@ -3,7 +3,7 @@ import { generateUserRegistrationData } from "../../../data/user-credentials";
 import { createNote, deleteUser, loginAndRetrieveToken, registerUser } from "../../../utils/apiHelpers";
 import { API_BASE_URL } from "../../../config/configurations";
 
-test.describe("Role Based Access Control (RBAC) Tests", () => {
+test.describe("Role Based Access Control (RBAC) Tests", { tag: "@regression" }, () => {
     //User A and User B will be created for testing RBAC scenarios
     let tokenUserA: string = "";
     let tokenUserB: string = "";

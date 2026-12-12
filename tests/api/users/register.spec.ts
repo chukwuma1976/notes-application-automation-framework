@@ -3,7 +3,7 @@ import { API_BASE_URL } from "../../../config/configurations";
 import { generateUserRegistrationData, userCredentials } from "../../../data/user-credentials";
 import { loginAndRetrieveToken } from "../../../utils/apiHelpers";
 
-test.describe("User Registration API Tests", () => {
+test.describe("User Registration API Tests", { tag: "@regression" }, () => {
 
     const baseUrl = API_BASE_URL;
 

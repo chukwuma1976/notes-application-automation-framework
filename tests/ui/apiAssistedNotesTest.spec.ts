@@ -4,7 +4,7 @@ import { generateUserRegistrationData } from "../../data/user-credentials";
 import { createNote, deleteNote, deleteUser, loginAndRetrieveToken, registerUser } from "../../utils/apiHelpers";
 import { NotesPage } from "../../pages/NotesPage";
 
-test.describe("Profile page tests", () => {
+test.describe("Profile page tests", { tag: "@regression" }, () => {
 
     let notesPage: NotesPage;
     let token: string;

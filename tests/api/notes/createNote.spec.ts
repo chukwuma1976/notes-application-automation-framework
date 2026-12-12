@@ -25,7 +25,7 @@ test.describe("Create Note", () => {
         };
     });
 
-    test("should create a new note", async ({ request }) => {
+    test("should create a new note", { tag: "@smoke" }, async ({ request }) => {
 
         // Create a note
         const createNotePayload = generateNotesData("Personal");
@@ -64,7 +64,7 @@ test.describe("Create Note", () => {
 
     });
 
-    test("creating a note with missing fields will fail", async ({ request }) => {
+    test("creating a note with missing fields will fail", { tag: "@regression" }, async ({ request }) => {
 
         // Create a note
         const createNotePayload = generateNotesData("Personal");
@@ -81,7 +81,7 @@ test.describe("Create Note", () => {
 
     });
 
-    test("creating a note with an invalid category will fail", async ({ request }) => {
+    test("creating a note with an invalid category will fail", { tag: "@regression" }, async ({ request }) => {
 
         // Create a note
         const createNotePayload = generateNotesData("Personal");
@@ -100,7 +100,7 @@ test.describe("Create Note", () => {
 
     });
 
-    test("creating a note without a token will fail", async ({ request }) => {
+    test("creating a note without a token will fail", { tag: "@regression" }, async ({ request }) => {
 
         // Create a note
         const createNotePayload = generateNotesData("Personal");

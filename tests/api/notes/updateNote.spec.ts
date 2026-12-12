@@ -3,7 +3,7 @@ import { userCredentials } from "../../../data/user-credentials";
 import { createNote, deleteNote, loginAndRetrieveToken } from "../../../utils/apiHelpers";
 import { API_BASE_URL } from "../../../config/configurations";
 
-test.describe("Update Notes Endpoints", () => {
+test.describe("Update Notes Endpoints", { tag: "@regression" }, () => {
 
     let token: string;
     let id: string;

@@ -8,7 +8,7 @@ test.describe("API Login Test", () => {
     const baseUrl = API_BASE_URL;
     const { email, password } = userCredentials;
 
-    test("Test a login endpoint", async ({ request }) => {
+    test("Test a login endpoint", { tag: "@smoke" }, async ({ request }) => {
         const response = await request.post(`${baseUrl}/users/login`, {
             data: { email, password }
         });
@@ -21,7 +21,7 @@ test.describe("API Login Test", () => {
     });
 
     for (const combination of invalidCredentialCombinations) {
-        test(`Test login scenario ${combination.scenario}`, async ({ request }) => {
+        test(`Test login scenario ${combination.scenario}`, { tag: "@regression" }, async ({ request }) => {
             const response = await request.post(`${baseUrl}/users/login`, {
                 data: combination
             });
@@ -33,7 +33,7 @@ test.describe("API Login Test", () => {
     }
 
     for (const combination of missingCredentialCombinations) {
-        test(`Test login scenario ${combination.scenario}`, async ({ request }) => {
+        test(`Test login scenario ${combination.scenario}`, { tag: "@regression" }, async ({ request }) => {
             const response = await request.post(`${baseUrl}/users/login`, {
                 data: combination
             });
@@ -43,7 +43,7 @@ test.describe("API Login Test", () => {
     }
 
     for (const combination of passwordLengthCombinations) {
-        test(`Test login scenario ${combination.scenario}`, async ({ request }) => {
+        test(`Test login scenario ${combination.scenario}`, { tag: "@regression" }, async ({ request }) => {
             const response = await request.post(`${baseUrl}/users/login`, {
                 data: combination
             });
@@ -54,7 +54,7 @@ test.describe("API Login Test", () => {
         });
     }
 
-    test('logout invalidates token', async ({ request }) => {
+    test('logout invalidates token', { tag: "@regression" }, async ({ request }) => {
         const token = await loginAndRetrieveToken(request, email, password);
 
         const response = await request.delete(`${baseUrl}/users/logout`, { headers: { "x-auth-token": token } });

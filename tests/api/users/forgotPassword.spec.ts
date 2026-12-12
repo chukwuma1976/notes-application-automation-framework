@@ -3,7 +3,7 @@ import { TESTEMAIL_API_KEY } from "../../../data/user-credentials";
 import { API_BASE_URL, TESTEMAIL, TESTEMAIL_NAMESPACE } from "../../../config/configurations";
 import { extractResetToken } from "../../../utils/extractResetToken";
 
-test.describe("Forgot Password Test", () => {
+test.describe("Forgot Password Test", { tag: "@regression" }, () => {
 
     const baseUrl = API_BASE_URL;
 

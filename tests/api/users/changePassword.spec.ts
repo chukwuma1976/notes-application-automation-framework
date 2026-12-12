@@ -3,7 +3,7 @@ import { generateUserRegistrationData } from "../../../data/user-credentials";
 import { API_BASE_URL } from "../../../config/configurations";
 import { deleteUser, loginAndRetrieveToken, registerUser } from "../../../utils/apiHelpers";
 
-test.describe("Change Password Test", () => {
+test.describe("Change Password Test", { tag: "@regression" }, () => {
 
     let user: Record<string, string>;
     let token: string;
